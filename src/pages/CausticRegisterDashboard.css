@@ -1,0 +1,175 @@
+/* ═══════════════════════════════════════════════════════════
+   Dashboard.css — Caustic Register CSY Decision Dashboard
+   Theme: red-orange-amber gradient (matches CausticRegister)
+   All classes prefixed "dash-" / scoped under .dashboard-page
+   to avoid clashing with other register stylesheets.
+═══════════════════════════════════════════════════════════ */
+
+.dashboard-page {
+  width: 95%;
+  margin: 20px auto;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1a1a1a;
+}
+
+/* ── Header ── */
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background: linear-gradient(90deg, #7a1a00 0%, #b33000 40%, #e05c00 75%, #c94400 100%);
+  border-bottom: 4px solid #5a1200;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 3px 12px rgba(120,30,0,0.35);
+  flex-wrap: wrap;
+}
+.dash-header-brand { display: flex; align-items: center; gap: 18px; }
+.dash-company-logo {
+  height: 50px; width: auto; object-fit: contain;
+  background: #fff; border-radius: 4px; padding: 3px;
+}
+.dash-company-details h1 {
+  font-size: 18px; font-weight: 900; letter-spacing: 2px; color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.dash-company-details p { font-size: 11px; color: rgba(255,255,255,0.88); margin-top: 2px; }
+.dash-company-details h2 {
+  font-size: 13.5px; font-weight: 800; letter-spacing: 1px; color: #ffe0a0;
+  margin-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.dash-back-btn {
+  padding: 9px 18px; border: none; border-radius: 6px;
+  background: rgba(255,255,255,0.15); color: #fff;
+  font-size: 12.5px; font-weight: 800; cursor: pointer;
+  transition: background 0.15s;
+}
+.dash-back-btn:hover { background: rgba(255,255,255,0.28); }
+
+/* ── Toolbar ── */
+.dash-toolbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 28px; background: #fdf0e0; border-bottom: 1px solid #e8c090;
+  font-size: 13px; font-weight: 700;
+}
+.dash-toolbar label { color: #6b2200; }
+.dash-toolbar input[type="date"] {
+  border: none; border-bottom: 2px solid #b34400; padding: 3px 6px;
+  font-size: 13px; font-family: inherit; outline: none; background: transparent; color: #3a1200;
+}
+.dash-preset-btn {
+  padding: 6px 12px; border: 1px solid #d4805a; border-radius: 14px;
+  background: #fff; color: #7a1a00; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  transition: all 0.15s;
+}
+.dash-preset-btn:hover { background: #f5d0b0; }
+.dash-refresh-btn, .dash-export-btn {
+  margin-left: auto; padding: 9px 18px; border: none; border-radius: 6px;
+  font-size: 12.5px; font-weight: 800; cursor: pointer; color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18); transition: all 0.18s;
+}
+.dash-refresh-btn { background: linear-gradient(135deg, #e67e22, #ca6f1e); margin-left: auto; }
+.dash-export-btn { background: linear-gradient(135deg, #16a085, #117a65); }
+.dash-refresh-btn:hover, .dash-export-btn:hover { transform: translateY(-1px); }
+.dash-refresh-btn:disabled, .dash-export-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.dash-error {
+  margin: 0; padding: 8px 28px; font-weight: 700; color: #7b1e1e;
+  font-size: 13px; background: #fff0f0; border-bottom: 1px solid #f5c0c0;
+}
+.dash-empty-msg, .dash-hint {
+  padding: 10px 28px; font-size: 13px; color: #b36040; font-style: italic;
+}
+
+/* ── KPI cards ── */
+.dash-kpi-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  padding: 18px 28px;
+}
+.dash-kpi-card {
+  background: #fdf5ee; border: 1px solid #e8c090; border-radius: 10px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.dash-kpi-card.dash-kpi-alert { border-color: #e74c3c; background: #fff3f0; }
+.dash-kpi-label { font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #8b2200; text-transform: uppercase; }
+.dash-kpi-value { font-size: 26px; font-weight: 900; color: #3a1200; }
+.dash-kpi-sub { font-size: 11px; color: #946040; }
+
+/* ── Section wrapper ── */
+.dash-section { padding: 4px 28px 22px; }
+.dash-section-label {
+  font-size: 12px; font-weight: 800; color: #fff;
+  background: linear-gradient(90deg, #8b2200, #c44a00);
+  padding: 6px 14px; letter-spacing: 0.8px; text-transform: uppercase;
+  margin: 0 0 12px; border-radius: 4px;
+}
+
+/* ── Thresholds ── */
+.dash-threshold-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+}
+.dash-threshold-item {
+  display: flex; flex-direction: column; gap: 6px;
+  background: #fdf0e0; border: 1px solid #e8c090; border-radius: 8px; padding: 10px 12px;
+}
+.dash-threshold-item span { font-size: 11.5px; font-weight: 800; color: #6b2200; }
+.dash-threshold-item input {
+  border: none; border-bottom: 2px solid #b34400; padding: 4px 6px;
+  font-size: 12.5px; font-family: inherit; outline: none; background: transparent; color: #2a1000;
+}
+
+/* ── Charts ── */
+.dash-chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.dash-chart-card {
+  background: #fffbf7; border: 1px solid #e0c0a0; border-radius: 10px; padding: 14px;
+}
+.dash-chart-title { font-size: 13px; font-weight: 800; color: #7a1a00; margin-bottom: 6px; }
+.dash-chart-unit { font-weight: 600; color: #946040; font-size: 11.5px; }
+.dash-chart-svg { width: 100%; height: auto; display: block; }
+.dash-grid-line { stroke: #f0d8c0; stroke-width: 1; }
+.dash-axis-label { font-size: 9.5px; fill: #946040; }
+.dash-line { stroke-width: 2.2; }
+.dash-chart-legend { display: flex; gap: 16px; margin-top: 8px; font-size: 11.5px; color: #5a1a00; }
+.dash-chart-legend span { display: flex; align-items: center; gap: 5px; }
+.dash-chart-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dash-chart-empty { padding: 30px 0; text-align: center; color: #b36040; font-style: italic; font-size: 12.5px; }
+
+/* ── Tables ── */
+.dash-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.dash-table thead th {
+  background: linear-gradient(180deg, #c44a00, #9b3000); color: #fff;
+  padding: 8px 14px; text-align: left; font-size: 11.5px; font-weight: 700; border: 1px solid #7a1a00;
+}
+.dash-table tbody td {
+  padding: 8px 14px; border-bottom: 1px solid #f0d8c0; background: #fffbf7;
+}
+.dash-table tbody tr:nth-child(even) td { background: #fff5ec; }
+.dash-table tbody tr:hover td { background: #ffe8d0; }
+.dash-low { color: #c0392b; font-weight: 800; }
+.dash-high { color: #b9770e; font-weight: 800; }
+.dash-view-btn {
+  padding: 5px 14px; border: none; border-radius: 5px; font-size: 11.5px; font-weight: 700;
+  cursor: pointer; background: #2980b9; color: #fff; transition: all 0.15s;
+}
+.dash-view-btn:hover { background: #2471a3; transform: translateY(-1px); }
+
+.dash-bar-track { display: inline-block; width: 100px; height: 8px; background: #f0d8c0; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+.dash-bar-fill { height: 100%; background: linear-gradient(90deg, #e67e22, #c44a00); border-radius: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .dash-kpi-row { grid-template-columns: 1fr 1fr; }
+  .dash-threshold-grid { grid-template-columns: 1fr 1fr; }
+  .dash-chart-row { grid-template-columns: 1fr; }
+  .dash-header { padding: 12px 16px; }
+  .dash-toolbar { padding: 10px 16px; }
+  .dash-section { padding: 4px 16px 18px; }
+}
+@media (max-width: 560px) {
+  .dash-kpi-row, .dash-threshold-grid { grid-template-columns: 1fr; }
+}

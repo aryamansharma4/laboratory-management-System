@@ -1,0 +1,554 @@
+/* ═══════════════════════════════════════════════════════════
+   SpinningregisterTC.css — Spinning Register TC
+   Theme: same red-orange-amber gradient as CausticRegister
+═══════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #1a0a00 0%, #3b1200 40%, #5c2500 70%, #7a3800 100%);
+  min-height: 100vh;
+  color: #1a1a1a;
+}
+
+/* ── Page wrapper ── */
+.register-page-tc {
+  width: 95%;
+  margin: 20px auto;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+/* ── Header (identical structure to CausticRegister) ── */
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px 14px;
+  background: linear-gradient(90deg, #7a1a00 0%, #b33000 40%, #e05c00 75%, #c94400 100%);
+  border-bottom: 4px solid #5a1200;
+  box-shadow: 0 3px 12px rgba(120,30,0,0.35);
+}
+
+.page-num {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.85);
+}
+
+.doc-code {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  text-align: right;
+  line-height: 1.5;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.company-logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.company-details { text-align: center; }
+.company-details h1 {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.company-details p {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.55;
+}
+.company-details h2 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffe0a0;
+  margin-top: 3px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ── Meta row (identical to CausticRegister) ── */
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-wrap: wrap;
+  background: #fdf0e0;
+  border-bottom: 1px solid #e8c090;
+}
+.meta-row label { color: #6b2200; }
+.meta-row input[type="date"],
+.meta-row input[type="text"] {
+  border: none;
+  border-bottom: 2px solid #b34400;
+  padding: 3px 6px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  background: transparent;
+  color: #3a1200;
+}
+.meta-row input:focus { border-bottom-color: #e05c00; }
+
+.submitted-badge {
+  margin-left: 14px;
+  color: #27ae60;
+  font-weight: 800;
+  background: #d4edda;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.loading-text { margin-left: 12px; color: #888; font-size: 12px; }
+
+.form-message {
+  margin: 0;
+  padding: 8px 28px;
+  font-weight: 700;
+  color: #7b1e1e;
+  font-size: 13px;
+  background: #fff0f0;
+  border-bottom: 1px solid #f5c0c0;
+}
+
+/* ── Section label ── */
+.section-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(90deg, #8b2200, #c44a00);
+  padding: 5px 28px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Note banner (% H2SO4 limit line) ── */
+.note-banner {
+  margin: 8px 28px;
+  background: #fdf0e0;
+  border: 1px solid #e8c090;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7a1a00;
+  display: inline-block;
+}
+
+/* ── Stretch-Bath title row: note-banner + centered section label, one line ── */
+.stretch-bath-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 28px 0;
+}
+.stretch-bath-title-row .note-banner { margin: 0; flex-shrink: 0; }
+.section-label--inline {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Table container ── */
+.table-container { overflow-x: auto; width: 100%; padding: 0 28px; margin-bottom: 10px; }
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+thead th {
+  background: linear-gradient(180deg, #c44a00 0%, #9b3000 100%);
+  color: #fff;
+  padding: 6px 7px;
+  border: 1px solid #7a1a00;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Group divider — vertical separator between B-SIDE / A-SIDE etc. */
+th.group-divider,
+td.group-divider {
+  border-left: 3px solid #7a1a00 !important;
+}
+th.group-divider { background: linear-gradient(180deg, #a83a00 0%, #7a1a00 100%) !important; }
+
+tbody td {
+  border: 1px solid #e0c0a0;
+  padding: 1px 3px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+tbody td.time-label,
+tbody td.row-label {
+  font-weight: 800;
+  font-size: 10.5px;
+  background: #fdf0e0;
+  text-align: center;
+  white-space: nowrap;
+  color: #6b2200;
+}
+
+tbody tr:nth-child(even) { background: #fffbf7; }
+tbody tr:hover           { background: #fff3e8; }
+
+/* Limit row styling (the ±0.1 / 7.2-8.5 / 2.80±0.2 row) */
+tr.limit-row td {
+  background: #f5d0b0;
+  font-weight: 800;
+  color: #5a1200 !important;
+}
+
+tbody td input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  font-family: inherit;
+  outline: none;
+  text-align: center;
+  padding: 2px 2px;
+  min-width: 36px;
+  color: #2a1000;
+}
+tbody td input:focus {
+  background: #fff8f0;
+  border-radius: 2px;
+}
+
+/* ── Shift / Sign / Chemist footer block (same pattern as CausticRegister) ── */
+.shift-sign-block {
+  padding: 0 28px;
+  margin-top: 4px;
+}
+.shift-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.shift-table td {
+  border: 1px solid #d4a080;
+  padding: 6px 8px;
+  font-size: 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+.shift-label {
+  font-weight: 800;
+  white-space: nowrap;
+  text-align: left !important;
+  background: #fdf0e0;
+  color: #6b2200;
+  padding-left: 10px !important;
+}
+.shift-col { padding: 4px 6px !important; }
+.shift-letter {
+  display: block;
+  font-weight: 900;
+  font-size: 13px;
+  color: #8b2200;
+}
+.shift-col input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #c08060;
+  font-size: 11px;
+  background: transparent;
+  outline: none;
+  text-align: center;
+}
+.chemist-footer {
+  font-weight: 900;
+  font-size: 13px;
+  background: linear-gradient(90deg, #8b2200, #c44a00);
+  color: #ffe0a0;
+  letter-spacing: 1px;
+  padding: 7px !important;
+  text-align: center;
+}
+
+/* ── Action buttons (identical to CausticRegister) ── */
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 28px;
+  background: #fdf0e0;
+  border-top: 2px solid #e8c090;
+  border-bottom: 2px solid #e8c090;
+  margin-top: 8px;
+}
+
+.draft-btn, .report-btn, .dashboard-btn, .submit-btn {
+  padding: 10px 26px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.draft-btn:hover, .report-btn:hover, .dashboard-btn:hover, .submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+}
+
+.draft-btn     { background: linear-gradient(135deg, #e67e22, #ca6f1e); color: #fff; }
+.report-btn    { background: linear-gradient(135deg, #2980b9, #1f618d); color: #fff; }
+.dashboard-btn { background: linear-gradient(135deg, #6c3483, #5b2c6f); color: #fff; }
+.submit-btn    { background: linear-gradient(135deg, #27ae60, #1e8449); color: #fff; }
+
+.excel-btn {
+  padding: 10px 26px;
+  background: linear-gradient(135deg, #16a085, #117a65);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  transition: all 0.18s;
+}
+.excel-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ── All Reports Section (identical to CausticRegister) ── */
+.all-reports-section {
+  padding: 0 0 24px;
+  margin-top: 0;
+}
+
+.all-reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 28px;
+  background: linear-gradient(90deg, #5a1200, #8b2200);
+  border-bottom: 2px solid #3a0a00;
+}
+
+.all-reports-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffe0a0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.reports-table thead th {
+  background: linear-gradient(180deg, #c44a00, #9b3000);
+  color: #fff;
+  padding: 9px 20px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #7a1a00;
+}
+.reports-table tbody td {
+  padding: 9px 20px;
+  border-bottom: 1px solid #f0d8c0;
+  text-align: left;
+  vertical-align: middle;
+  background: #fffbf7;
+}
+.reports-table tbody tr:nth-child(even) td { background: #fff5ec; }
+.reports-table tbody tr:hover td { background: #ffe8d0; }
+
+.reports-empty {
+  text-align: center;
+  color: #b36040;
+  font-style: italic;
+  padding: 20px !important;
+  font-size: 13px;
+}
+
+.report-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.badge-submitted { background: #d4edda; color: #155724; }
+.badge-draft     { background: #fff3cd; color: #856404; }
+
+.status-badge         { display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+.status-badge.submitted { background: #d4edda; color: #155724; }
+.status-badge.draft     { background: #fff3cd; color: #856404; }
+
+.act-view, .act-delete, .view-btn, .delete-btn {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: all 0.15s;
+}
+.act-view, .view-btn   { background: #2980b9; color: #fff; }
+.act-delete, .delete-btn { background: #e74c3c; color: #fff; }
+.act-view:hover, .view-btn:hover    { background: #2471a3; transform: translateY(-1px); }
+.act-delete:hover, .delete-btn:hover { background: #c0392b; transform: translateY(-1px); }
+
+.report-actions { display: flex; gap: 6px; }
+
+.export-all-btn {
+  padding: 7px 18px;
+  background: linear-gradient(135deg, #16a085, #117a65);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.export-all-btn:hover { transform: translateY(-1px); background: linear-gradient(135deg, #117a65, #0e6655); }
+
+/* ── Modal (identical to CausticRegister) ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30,10,0,0.65);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 30px 16px;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: #fff9f5;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 1100px;
+  box-shadow: 0 12px 48px rgba(80,20,0,0.35);
+  display: flex;
+  flex-direction: column;
+  border-top: 5px solid #b34400;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px 12px;
+  border-bottom: 2px solid #c44a00;
+  background: linear-gradient(90deg, #7a1a00, #b34400);
+  border-radius: 8px 8px 0 0;
+}
+.modal-header h2,
+.modal-header h3 {
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffe0a0;
+  margin: 0;
+}
+.modal-close {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.3); }
+
+.modal-body {
+  padding: 16px 22px;
+  overflow-y: auto;
+  max-height: 68vh;
+}
+.modal-body h4 {
+  font-size: 12px;
+  font-weight: 800;
+  color: #7a1a00;
+  margin: 14px 0 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.modal-body table  { font-size: 11px; margin-bottom: 10px; }
+.modal-body thead th { padding: 4px 7px; font-size: 10.5px; }
+.modal-body tbody td { padding: 3px 7px; border: 1px solid #e0c0a0; }
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: 2px solid #e8c090;
+  background: #fdf0e0;
+  border-radius: 0 0 8px 8px;
+  flex-wrap: wrap;
+}
+
+.no-reports {
+  font-size: 13px;
+  color: #b36040;
+  font-style: italic;
+  padding: 16px 28px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .actions              { padding: 14px 14px; }
+  .meta-row             { padding: 8px 14px; }
+  .all-reports-header   { padding: 10px 14px; }
+  .table-container      { padding: 0 14px; }
+  .reports-table thead th,
+  .reports-table tbody td { padding: 8px 10px; }
+}

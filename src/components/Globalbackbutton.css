@@ -1,0 +1,28 @@
+.global-back-btn {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 2000;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #7b1e1e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.global-back-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.global-back-btn:active {
+  transform: translateY(0);
+}

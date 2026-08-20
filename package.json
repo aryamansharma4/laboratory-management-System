@@ -1,0 +1,76 @@
+{
+  "name": "am-industries",
+  "private": true,
+  "version": "0.0.0",
+  "main": "electron/main.js",
+  "description": "AM Industries Desktop App",
+  "author": "AM Industries",
+
+  "scripts": {
+    "dev": "vite",
+    "desktop": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "build": "vite build",
+    "electron:build": "vite build && electron-builder",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+
+  "build": {
+    "appId": "com.am.industries",
+    "productName": "AM Industries",
+
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+
+    "directories": {
+      "output": "release"
+    },
+
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": ["**/*"]
+      }
+    ],
+
+    "win": {
+      "target": "nsis"
+    },
+
+    "mac": {
+      "target": "dmg"
+    },
+
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+
+  "dependencies": {
+    "concurrently": "^10.0.3",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.17.0",
+    "recharts": "^3.8.1",
+    "wait-on": "^9.0.10",
+    "xlsx": "^0.18.5"
+  },
+
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "cross-env": "^10.1.0",
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "vite": "^8.0.12"
+  }
+}
